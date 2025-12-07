@@ -1,0 +1,96 @@
+#sesion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    gap: 10px;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+
+#filtro,
+#formularioTarea,
+#editorTarea {
+    width: 500px;
+    /*ancho del formulario*/
+    margin: auto;
+    /*margen */
+    padding: 20px;
+    /*espacio interno*/
+    background: #f0f0f0;
+    /*fondo*/
+    border-radius: 10px;
+    /*borde redondo*/
+    display: grid;
+    gap: 5px;
+    /*Espacio entre compomnentes*/
+}
+
+#formularioTarea,
+#editorTarea, #filtro label {
+    font-weight: bold;
+    /*Letra negrita*/
+}
+
+#formularioTarea input, #editorTarea input, #formularioTarea textarea,
+#editorTarea textarea,#formularioTarea select, #filtro select,
+#editorTarea select {
+    width: 100%;
+    /*Ocupa el espacio completo del DIV*/
+    border-radius: 5px;
+    border: 1px solid gray;
+    /*Color de borde*/
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#btnAgregar,
+#btnActualizar {
+    padding: 5px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    /*Puntero cuando se ponga el mouse sobre el boton*/
+    font-weight: bold;
+}
+
+#btnCancelar {
+    padding: 5px;
+    background: #ea0e0e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    /*Puntero cuando se ponga el mouse sobre el boton*/
+    font-weight: bold;
+}
+
+table {
+    margin: 30px auto;
+    border-collapse: collapse;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+}
+
+table th,
+table td {
+    padding: 5px;
+    border: 1px solid #999;
+}
+
+table th {
+    background: #1ee52f;
+    color: black;
+}
+
+table tr:nth-child(even) {
+    background: #e3f2fd;
+}

@@ -1,0 +1,8 @@
+<div id="login">
+    <form #f="ngForm" (ngSubmit)="validarSesion(f)">
+        <h1>INICIO DE SESION</h1>
+        <input type="text" ngModel name="usuario"  placeholder="Usuario" required autofocus>
+        <input type="password" ngModel name="password"  placeholder="Contraseña" required>
+        <button type="submit">INICIAR SESION</button>
+    </form>
+</div>

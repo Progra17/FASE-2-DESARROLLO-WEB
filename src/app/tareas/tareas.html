@@ -1,0 +1,131 @@
+<div id="sesion">
+    <div>
+        <h1>BIENVENIDO ADMIN</h1>
+
+        <form #f="ngForm" id="formularioTarea" (ngSubmit)="agregarTarea(f)">
+
+            <label for="idTarea">CODIGO DE TAREA (ID)</label>
+            <input type="number" name="id" id="idTarea" [(ngModel)]="tarea.id">
+
+            <label for="tituloTarea">TITULO</label>
+            <input type="text" name="titulo" id="tituloTarea" [(ngModel)]="tarea.titulo" required>
+
+            <label for="fechaInicio">FECHA DE INICIO</label>
+            <input type="date" name="fechaInicio" id="fechaInicio" [(ngModel)]="tarea.fechaInicio" required>
+
+            <label for="cliente">NOMBRE DEL CLIENTE</label>
+            <input type="text" id="cliente" name="cliente" [(ngModel)]="tarea.cliente" required>
+
+            <label for="idProyecto">ID DEL PROYECTO</label>
+            <input type="number" id="idProyecto" name="idProyecto" [(ngModel)]="tarea.idProyecto" required>
+
+            <label for="estatus">ESTATUS</label>
+            <select id="estatus" name="estatus" [(ngModel)]="tarea.estatus" required>
+                <option value="POR HACER">POR HACER</option>
+                <option value="EN PROCESO/EN PROGRESO">EN PROCESO/EN PROGRESO</option>
+                <option value="TERMINADA/CERRADO">TERMINADA/CERRADO</option>
+                <option value="RECHAZADO">RECHAZADO</option>
+                <option value="CANCELADO">CANCELADO</option>
+                <option value="EN PRUEBAS DE CALIDAD">EN PRUEBAS DE CALIDAD</option>
+                <option value="EN VALIDACION POR EL USUARIO">EN VALIDACION POR EL USUARIO</option>
+                <option value="EN PROCESO DE LIBERACION">EN PROCESO DE LIBERACION</option>
+            </select>
+
+            <label for="descripcionTarea">DESCRIPCION</label>
+            <textarea required id="descripcionTarea" name="descripcion" [(ngModel)]="tarea.descripcion"></textarea>
+
+            <label for="comentarios">COMENTARIOS</label>
+            <textarea required id="comentarios" name="comentarios" [(ngModel)]="tarea.comentarios"></textarea>
+
+            <button type="submit" id="btnAgregar">AGREGAR TAREA</button>
+        </form>
+    </div>
+
+    <div id="filtro">
+        <label for="filtroEstatus">Filtrar por estatus:</label>
+        <select id="filtroEstatus" [(ngModel)]="estatusFiltro">
+            <option value="TODOS">TODOS</option>
+            <option value="POR HACER">POR HACER</option>
+            <option value="EN PROCESO/EN PROGRESO">EN PROCESO/EN PROGRESO</option>
+            <option value="TERMINADA/CERRADO">TERMINADA/CERRADO</option>
+            <option value="RECHAZADO">RECHAZADO</option>
+            <option value="CANCELADO">CANCELADO</option>
+            <option value="EN PRUEBAS DE CALIDAD">EN PRUEBAS DE CALIDAD</option>
+            <option value="EN VALIDACION POR EL USUARIO">EN VALIDACION POR EL USUARIO</option>
+            <option value="EN PROCESO DE LIBERACION">EN PROCESO DE LIBERACION</option>
+        </select>
+    </div>
+
+    <div id="tareas">
+        <h2>REGISTRO DE TAREAS</h2>
+        <table border="1" id="tablaTareas">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>ID Proyecto</th>
+                    <th>Comentarios</th>
+                    <th>Estatus</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--Se recorre el arreglo de tareasFiltradas para asi mostrar los renglones que cumplan la condicion segun el filtro-->
+                <tr *ngFor="let t of tareasFiltradas" (dblclick)="seleccionarTarea(t)">
+                    <td>{{ t.id }}</td>
+                    <td>{{ t.titulo }}</td>
+                    <td>{{ t.descripcion }}</td>
+                    <td>{{ t.fechaInicio }}</td>
+                    <td>{{ t.cliente }}</td>
+                    <td>{{ t.idProyecto }}</td>
+                    <td style="white-space: pre-wrap;">{{ t.comentarios }}</td>
+                    <td>{{ t.estatus }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <div *ngIf="tareaSeleccionada" id="editorTarea">
+        <h2>EDITAR TAREA</h2>
+
+        <label>ID</label>
+        <input type="number" [(ngModel)]="tareaSeleccionada.id" disabled>
+
+        <label>TÍTULO</label>
+        <input type="text" [(ngModel)]="tareaSeleccionada.titulo" disabled>
+
+        <label>DESCRIPCIÓN</label>
+        <textarea [(ngModel)]="tareaSeleccionada.descripcion" disabled></textarea>
+
+        <label>CLIENTE</label>
+        <input type="text" [(ngModel)]="tareaSeleccionada.cliente" disabled>
+
+        <label>ID PROYECTO</label>
+        <input type="number" [(ngModel)]="tareaSeleccionada.idProyecto" disabled>
+
+        <label>FECHA INICIO</label>
+        <input type="text" [(ngModel)]="tareaSeleccionada.fechaInicio" disabled>
+
+        <label>ESTATUS</label>
+        <select #inputEstatus [(ngModel)]="tareaSeleccionada.estatus">
+            <option value="POR HACER">POR HACER</option>
+            <option value="EN PROCESO/EN PROGRESO">EN PROCESO/EN PROGRESO</option>
+            <option value="TERMINADA/CERRADO">TERMINADA/CERRADO</option>
+            <option value="RECHAZADO">RECHAZADO</option>
+            <option value="CANCELADO">CANCELADO</option>
+            <option value="EN PRUEBAS DE CALIDAD">EN PRUEBAS DE CALIDAD</option>
+            <option value="EN VALIDACION POR EL USUARIO">EN VALIDACION POR EL USUARIO</option>
+            <option value="EN PROCESO DE LIBERACION">EN PROCESO DE LIBERACION</option>
+        </select>
+
+        <label>NUEVO COMENTARIO</label>
+        <textarea [(ngModel)]="nuevoComentario"></textarea>
+
+        <button id="btnActualizar" (click)="actualizarTarea()">ACTUALIZAR</button>
+        <button id="btnCancelar" (click)="terminarEdicion()">CANCELAR</button>
+
+    </div>
+</div>
